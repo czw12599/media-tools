@@ -41,7 +41,7 @@ app = FastAPI(title="media-tools", lifespan=lifespan)
 app.include_router(strm_router)
 
 # media-tools v1.0.0：magnet-to-cloud + 115-strm-auto 融合首版
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 
 
 @app.get("/favicon.ico")

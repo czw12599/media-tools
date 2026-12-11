@@ -232,52 +232,70 @@ def strm_sync(body: SyncBody) -> dict:
 STRM_PAGE = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>115-STRM 自动生成</title>
+<title>media-tools · 115-STRM</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.ico">
 <style>
+:root{--blue:#2563eb;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eef2f7;
+--radius:18px;--shadow:0 10px 30px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.05)}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;
-justify-content:center;padding:32px 16px;color:#e2e8f0;
-background:radial-gradient(900px 500px at 20% -10%,#1d4ed855,transparent),
-radial-gradient(800px 500px at 90% 110%,#0ea5e955,transparent),#0b1220}
-.card{background:linear-gradient(160deg,#1e293bcc,#0f172acc);backdrop-filter:blur(12px);
-border:1px solid #ffffff1f;border-radius:20px;padding:30px 28px;max-width:540px;width:100%;
-box-shadow:0 24px 60px #0009}
-.head{display:flex;align-items:center;gap:14px;margin-bottom:4px}
-.logo{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
-background:linear-gradient(135deg,#2563eb,#0ea5e9);box-shadow:0 8px 20px #2563eb66}
-h1{font-size:21px;margin:0;letter-spacing:.5px}
-.sub{color:#94a3b8;font-size:13px;margin:2px 0 0}
-.ver{background:#2563eb33;color:#93c5fd;border:1px solid #2563eb66;border-radius:999px;
-padding:1px 9px;font-size:12px;margin-left:6px;vertical-align:2px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+background:radial-gradient(900px 420px at 85% -80px,rgba(6,182,212,.20),transparent 60%),
+radial-gradient(800px 400px at -10% 0,rgba(37,99,235,.16),transparent 55%),var(--bg);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:28px 26px 24px;color:#fff;
+background:linear-gradient(120deg,#1d4ed8 0%,#2563eb 45%,#0891b2 100%);
+box-shadow:0 18px 40px rgba(37,99,235,.28);margin-bottom:18px}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero-top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.logo{width:58px;height:58px;flex:0 0 58px;border-radius:16px;background:rgba(255,255,255,.18);
+border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px}
+h1{font-size:25px;line-height:1.25;margin:0;font-weight:800;letter-spacing:.5px}
+.ver{font-size:12px;font-weight:700;color:#0f172a;background:#fde68a;border-radius:999px;
+padding:3px 10px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+.sub{color:rgba(255,255,255,.88);font-size:14px;margin-top:5px;line-height:1.6}
+.tabs{display:flex;gap:10px;margin-bottom:16px}
+.tabs a{flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:600}
+.tabs .on{background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.25)}
+.tabs .off{background:#fff;color:#334155;border:1px solid #e2e8f0}
+.card{background:#fff;border:1px solid rgba(226,232,240,.9);border-radius:var(--radius);
+padding:20px 20px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-head .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;
+justify-content:center;font-size:17px;background:#eff6ff}
+.card-head h2{font-size:16.5px;margin:0;font-weight:700}
+.card-head .desc{margin-left:auto;font-size:12.5px;color:var(--muted)}
 .row{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;
-border-bottom:1px solid #ffffff14;font-size:14px}
-.row span{color:#94a3b8;flex:none}
-.row b{color:#dbeafe;font-weight:500;text-align:right;word-break:break-all}
-label{display:block;color:#94a3b8;font-size:13px;margin:18px 0 8px}
-select{width:100%;padding:12px;border-radius:12px;background:#0b1220;color:#e2e8f0;
-border:1px solid #334155;font-size:14px;outline:none}
-select:focus{border-color:#2563eb}
-button{background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;border:0;
-border-radius:12px;padding:14px 22px;font-size:16px;font-weight:600;cursor:pointer;
-width:100%;margin-top:14px;transition:.15s;box-shadow:0 10px 24px #2563eb55}
-button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
-button:disabled{background:#475569;cursor:wait;box-shadow:none}
-#msg{margin-top:14px;font-size:14px;color:#a5b4fc;min-height:20px;line-height:1.6}
-footer{margin-top:22px;text-align:center;color:#64748b;font-size:13px;line-height:1.9}
-footer a{color:#93c5fd;text-decoration:none}
-footer a:hover{text-decoration:underline}
+border-bottom:1px solid #f1f5f9;font-size:14.5px}
+.row span{color:var(--muted);flex:none}
+.row b{font-weight:500;text-align:right;word-break:break-all}
+label{display:block;font-size:13.5px;font-weight:600;color:#334155;margin:16px 0 7px}
+select{width:100%;padding:12px 14px;font-size:15px;border:1.5px solid #cbd5e1;border-radius:12px;
+outline:none;background:#f8fafc}
+select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+button{background:linear-gradient(120deg,var(--blue),#0284c7);color:#fff;border:0;border-radius:11px;
+padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;width:100%;margin-top:14px;
+box-shadow:0 6px 16px rgba(37,99,235,.25);transition:.15s}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{background:#94a3b8;box-shadow:none;cursor:wait}
+#msg{margin-top:14px;font-size:14px;color:#2563eb;min-height:20px;line-height:1.6}
+.footer{text-align:center;color:#94a3b8;font-size:12.5px;margin-top:6px;line-height:1.7}
+.footer a{color:#2563eb;text-decoration:none}
+@media (max-width:560px){.wrap{padding:16px 10px 40px}.hero{padding:22px 18px 18px;border-radius:20px}
+h1{font-size:21px}.logo{width:48px;height:48px;flex-basis:48px;font-size:25px}.card{padding:16px 14px}}
 </style></head><body>
-<nav style="display:flex;gap:10px;margin-bottom:16px">
-<a href="/" style="flex:1;text-align:center;padding:12px;border-radius:12px;background:#ffffff14;color:#cbd5e1;text-decoration:none;font-weight:600">🧲 磁力转存</a>
-<a href="/strm" style="flex:1;text-align:center;padding:12px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;text-decoration:none;font-weight:600">🎬 115-STRM</a>
+<div class="wrap">
+<div class="hero"><div class="hero-top">
+<div class="logo">🎬</div>
+<div><h1>media-tools<span class="ver">v__APP_VERSION__</span></h1>
+<div class="sub">磁力转存到迅雷网盘 · 115 目录树生成 STRM</div></div>
+</div></div>
+<nav class="tabs">
+<a class="off" href="/">🧲 磁力转存</a>
+<a class="on" href="/strm">🎬 115-STRM</a>
 </nav>
 <div class="card">
-<div class="head">
-<div class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="white"/></svg></div>
-<div><h1>115-STRM 自动生成<span class="ver">v__APP_VERSION__</span></h1>
-<p class="sub">自动找 115 最新目录树，按文件名生成 STRM</p></div></div>
+<div class="card-head"><div class="ic">🎬</div><h2>115-STRM 自动生成</h2>
+<span class="desc">选目录树文件，手动生成</span></div>
 <div class="row"><span>AList</span><b id="alist">-</b></div>
 <div class="row"><span>115 挂载路径</span><b id="mount">-</b></div>
 <div class="row"><span>当前目录树</span><b id="tree">-</b></div>
@@ -286,13 +304,10 @@ footer a:hover{text-decoration:underline}
 <label>选择目录树文件</label>
 <select id="treeSel"></select>
 <button id="btn" onclick="sync()">立即生成 STRM</button>
-
 <div id="msg"></div>
-
 </div>
-<footer>media-tools · 115-STRM<br>
-<a href="https://github.com/czw12599/media-tools" target="_blank" rel="noopener">github.com/czw12599/media-tools</a>
-</footer>
+<div class="footer">media-tools · <a href="https://github.com/czw12599/media-tools" target="_blank" rel="noopener">github.com/czw12599/media-tools</a></div>
+</div>
 <script>
 async function refresh(){
   const j=await (await fetch('/api/strm/status')).json();
@@ -318,17 +333,7 @@ async function sync(){
   }catch(e){ msg.textContent='请求失败：'+e; }
   refresh();
 }
-refresh(); loadTrees();
-async function checkUpdate(){
-  updBtn.disabled=true; updBtn.textContent='检测中…'; upd.textContent='';
-  try{
-    const j=await (await fetch('/api/update-check')).json();
-    upd.textContent=!j.latest?'检测失败，网络不通':
-      j.has_update?'有新版本 v'+j.latest+'，拉取镜像更新':
-      '已是最新版本 v'+j.current;
-  }catch(e){ upd.textContent='检测失败：'+e; }
-  updBtn.disabled=false; updBtn.textContent='检测版本';
-} setInterval(refresh,5000);
+refresh(); loadTrees(); setInterval(refresh,5000);
 </script></body></html>"""
 
 
