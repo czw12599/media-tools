@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# 固定 1.57.x：它对应的 Chromium（rev 1200）是 npmmirror 国内镜像
+# 同步到的最新完整版本，再新的版本镜像里只有 arm64 包
+playwright==1.57.*
+httpx>=0.27

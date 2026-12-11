@@ -1,0 +1,18 @@
+services:
+  media-tools:
+    image: ghcr.nju.edu.cn/czw12599/media-tools:latest
+    container_name: media-tools
+    restart: unless-stopped
+    ports:
+      - "7280:7280"
+    environment:
+      PORT: "7280"
+      HEADLESS: "true"
+      ALIST_URL: "http://192.168.110.200:5244"
+      ALIST_MOUNT: "/115网盘"
+      EXCLUDE_LEVELS: "1"
+      DELETE_ABSENT: "1"
+      TZ: "Asia/Shanghai"
+    volumes:
+      - /vol2/1000/file-to-netdisk/data:/data
+      - /vol2/1000/本地strm/115网盘:/strm
