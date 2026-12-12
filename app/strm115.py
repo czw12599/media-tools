@@ -11,7 +11,7 @@ from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-ALIST_URL = os.getenv("ALIST_URL", "http://192.168.110.200:5244").rstrip("/")
+ALIST_URL = os.getenv("ALIST_URL", "http://192.168.1.100:5244").rstrip("/")
 ALIST_MOUNT = "/" + os.getenv("ALIST_MOUNT", "/115").strip("/")
 ALIST_TOKEN = os.getenv("ALIST_TOKEN", "").strip()
 STRM_DIR = os.getenv("STRM_DIR", "/strm")

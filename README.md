@@ -25,7 +25,7 @@ services:
       # 迅雷扫码登录用无头浏览器，保持 true
       HEADLESS: "true"
       # AList 地址（115-STRM 生成直链用）
-      ALIST_URL: "http://192.168.110.200:5244"
+      ALIST_URL: "http://192.168.1.100:5244"
       # 115 网盘在 AList 里的挂载路径
       ALIST_MOUNT: "/115网盘"
       # 生成 STRM 时去掉目录树前几层（1=去掉根目录层）
@@ -35,9 +35,9 @@ services:
       TZ: "Asia/Shanghai"
     volumes:
       # 迅雷登录态和转存记录，沿用旧项目目录，切换不丢登录
-      - /vol2/1000/file-to-netdisk/data:/data
+      - /path/to/media-tools/data:/data
       # STRM 输出目录，Emby 媒体库指向这里
-      - /vol2/1000/本地strm/115网盘:/strm
+      - /path/to/strm:/strm
 ```
 
 数据卷沿用旧项目目录：迅雷登录与转存记录在 `/data`，STRM 输出在 `/strm`，从旧容器切换不丢数据。
